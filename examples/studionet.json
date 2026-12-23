@@ -1,0 +1,288 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "contract": "0x7711B99F19C2B1d325A8AF7B3DD1406B3526B60e",
+  "sha256": "afbb513b7f46cb35fdfde604faedd66b9534d682cf6b1b39c621af09f4b395da",
+  "transactions": [
+    {
+      "tx": "0x8c9dd84f92b63a82e11bdf1a7fdb1af98fe540f6536d000a3eeb4443ed1cafa8",
+      "sender": "0x014908220819E5edB9f845C8A85b969Ed40d3960",
+      "method": "deploy",
+      "args": [],
+      "sha256": "afbb513b7f46cb35fdfde604faedd66b9534d682cf6b1b39c621af09f4b395da",
+      "address": "0x7711B99F19C2B1d325A8AF7B3DD1406B3526B60e",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "vote": "MAJORITY_AGREE",
+      "mode": "NORMAL",
+      "created": "2026-12-23T05:16:57.289077+00:00",
+      "execution": "SUCCESS",
+      "votes": {
+        "idle": 2,
+        "agree": 3
+      }
+    },
+    {
+      "tx": "0x97f0945359e10b39f445339e22d7b188c38619835927e2e3bce0a72032f9b1c3",
+      "sender": "0x014908220819E5edB9f845C8A85b969Ed40d3960",
+      "method": "capture",
+      "args": [
+        "uk,ar,pl",
+        "0,1,2,3,5,11,12,21,22,100,101,102,103"
+      ],
+      "sha256": "afbb513b7f46cb35fdfde604faedd66b9534d682cf6b1b39c621af09f4b395da",
+      "address": "0x7711B99F19C2B1d325A8AF7B3DD1406B3526B60e",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "vote": "MAJORITY_AGREE",
+      "mode": "NORMAL",
+      "created": "2026-12-23T05:17:35.788968+00:00",
+      "execution": "SUCCESS",
+      "votes": {
+        "idle": 2,
+        "agree": 3
+      },
+      "id": "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0"
+    }
+  ],
+  "reads": [
+    {
+      "method": "find_table",
+      "args": [
+        "uk,ar,pl",
+        "0,1,2,3,5,11,12,21,22,100,101,102,103"
+      ],
+      "expected": "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0"
+    },
+    {
+      "method": "get_table",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0"
+      ],
+      "expected": {
+        "counts": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          11,
+          12,
+          21,
+          22,
+          100,
+          101,
+          102,
+          103
+        ],
+        "matrix": {
+          "ar": [
+            "zero",
+            "one",
+            "two",
+            "few",
+            "few",
+            "many",
+            "many",
+            "many",
+            "many",
+            "other",
+            "other",
+            "other",
+            "few"
+          ],
+          "pl": [
+            "many",
+            "one",
+            "few",
+            "few",
+            "many",
+            "many",
+            "many",
+            "many",
+            "few",
+            "many",
+            "many",
+            "few",
+            "few"
+          ],
+          "uk": [
+            "many",
+            "one",
+            "few",
+            "few",
+            "many",
+            "many",
+            "many",
+            "one",
+            "few",
+            "many",
+            "one",
+            "few",
+            "few"
+          ]
+        },
+        "schema": 1,
+        "source": "https://raw.githubusercontent.com/unicode-org/cldr-json/47.0.0/cldr-json/cldr-core/supplemental/plurals.json"
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        ""
+      ],
+      "expected": {
+        "add": [
+          0,
+          1,
+          2,
+          3,
+          11,
+          101
+        ],
+        "essential_for": {
+          "0": [
+            "ar:zero"
+          ],
+          "1": [
+            "ar:one",
+            "pl:one"
+          ],
+          "101": [
+            "ar:other",
+            "pl!=uk"
+          ],
+          "11": [
+            "ar:many"
+          ],
+          "2": [
+            "ar:two"
+          ],
+          "3": [
+            "ar:few"
+          ]
+        },
+        "missing": [
+          "ar!=pl",
+          "ar!=uk",
+          "ar:few",
+          "ar:many",
+          "ar:one",
+          "ar:other",
+          "ar:two",
+          "ar:zero",
+          "pl!=uk",
+          "pl:few",
+          "pl:many",
+          "pl:one",
+          "uk:few",
+          "uk:many",
+          "uk:one"
+        ],
+        "status": "EXPAND",
+        "suite": [
+          0,
+          1,
+          2,
+          3,
+          11,
+          101
+        ]
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        "0,1,2,3,11,100"
+      ],
+      "expected": {
+        "add": [
+          21
+        ],
+        "essential_for": {
+          "21": [
+            "pl!=uk"
+          ]
+        },
+        "missing": [
+          "pl!=uk"
+        ],
+        "status": "EXPAND",
+        "suite": [
+          0,
+          1,
+          2,
+          3,
+          11,
+          21,
+          100
+        ]
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        "0,1,2,3,11,100,21"
+      ],
+      "expected": {
+        "add": [],
+        "essential_for": {},
+        "missing": [],
+        "status": "COVERED",
+        "suite": [
+          0,
+          1,
+          2,
+          3,
+          11,
+          21,
+          100
+        ]
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        "0,1,2,3,11,101"
+      ],
+      "expected": {
+        "add": [],
+        "essential_for": {},
+        "missing": [],
+        "status": "COVERED",
+        "suite": [
+          0,
+          1,
+          2,
+          3,
+          11,
+          101
+        ]
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        "24"
+      ],
+      "expected": {
+        "status": "INVALID_TESTS"
+      }
+    },
+    {
+      "method": "extend",
+      "args": [
+        "5f838bc5095bc82b77b797b993b629897f99d6c03c29adc806d56a66d75210a0",
+        "2,2"
+      ],
+      "expected": {
+        "status": "INVALID_TESTS"
+      }
+    }
+  ]
+}
